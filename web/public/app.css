@@ -1,0 +1,71 @@
+:root { --bg:#15131c; --panel:#1f1c29; --line:#2f2b3d; --text:#e9e6f2; --muted:#8d88a3; --acc:#8b6cff; --ok:#3ccf8e; --bad:#ff5d6c; --warn:#ffb648; }
+* { box-sizing: border-box; }
+body { margin:0; font:14px/1.45 system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); height:100vh; display:flex; flex-direction:column; }
+header { display:flex; align-items:baseline; gap:16px; padding:12px 20px; border-bottom:1px solid var(--line); }
+h1 { margin:0; font-size:18px; } h1 small { color:var(--muted); font-weight:400; font-size:13px; }
+h2 { margin:0; font-size:15px; }
+.muted { color:var(--muted); }
+main { flex:1; display:flex; min-height:0; }
+aside { width:340px; border-right:1px solid var(--line); padding:14px; display:flex; flex-direction:column; gap:10px; min-height:0; }
+.drop { border:2px dashed var(--line); border-radius:12px; padding:22px 12px; text-align:center; display:flex; flex-direction:column; gap:4px; cursor:pointer; transition:.15s; }
+.drop span { color:var(--muted); font-size:12px; }
+.drop.over, .drop:hover { border-color:var(--acc); background:#8b6cff14; }
+.opt { font-size:13px; color:var(--muted); display:flex; gap:6px; align-items:center; }
+.rigrow { display:flex; gap:8px; align-items:center; font-size:13px; }
+.rigrow select { flex:1; background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:6px; padding:4px 6px; }
+.rigrow .btn.tiny { margin:0; cursor:pointer; }
+.hint { font-size:11.5px; margin:-4px 0 0; line-height:1.35; }
+.up { font-size:12px; background:var(--panel); border-radius:8px; padding:6px 8px; }
+.up .ubar { height:4px; background:var(--line); border-radius:2px; margin-top:4px; overflow:hidden; } .up .ubar i { display:block; height:100%; background:var(--acc); }
+.listhead { display:flex; justify-content:space-between; align-items:center; margin-top:6px; }
+#search { background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:6px; padding:4px 8px; width:140px; }
+#jobs { list-style:none; margin:0; padding:0; overflow:auto; flex:1; }
+#jobs li { padding:8px 10px; border-radius:8px; cursor:pointer; display:flex; justify-content:space-between; gap:8px; align-items:center; }
+#jobs li:hover { background:var(--panel); } #jobs li.sel { background:#8b6cff26; }
+#jobs .name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#jobs .sub { font-size:11px; color:var(--muted); }
+.badge { font-size:11px; padding:2px 8px; border-radius:10px; background:var(--line); white-space:nowrap; }
+.badge.done { background:#3ccf8e26; color:var(--ok); } .badge.error { background:#ff5d6c26; color:var(--bad); }
+.badge.running { background:#8b6cff33; color:#c9bbff; } .badge.queued { background:#ffb64826; color:var(--warn); }
+section { flex:1; padding:16px 20px; overflow:auto; display:flex; flex-direction:column; gap:12px; min-width:0; }
+section.empty { align-items:center; justify-content:center; }
+section > * { flex-shrink:0; } /* a long log must scroll the page, not squash the progress bar to 0 px */
+.dhead { display:flex; align-items:center; gap:10px; flex-wrap:wrap; } .dhead .actions { margin-left:auto; display:flex; gap:6px; }
+.btn { background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:6px 12px; cursor:pointer; text-decoration:none; font:inherit; }
+.btn:hover { border-color:var(--acc); } .btn.danger:hover { border-color:var(--bad); color:var(--bad); }
+.btn[disabled], .btn.off { opacity:.35; pointer-events:none; } .btn.tiny { padding:1px 8px; font-size:11px; margin-left:8px; }
+.progress { position:relative; height:22px; background:var(--panel); border-radius:6px; overflow:hidden; }
+.progress .bar { height:100%; background:linear-gradient(90deg,#6b4fe0,var(--acc)); width:0; transition:width .4s; }
+.progress .ptext { position:absolute; inset:0; display:flex; align-items:center; padding:0 10px; font-size:12px; }
+.stages { display:flex; gap:6px; flex-wrap:wrap; font-size:12px; }
+.stages span { padding:2px 8px; border-radius:6px; background:var(--panel); color:var(--muted); }
+.stages span.on { color:#fff; background:var(--acc); } .stages span.past { color:var(--ok); }
+.error { color:var(--bad); white-space:pre-wrap; font-family:Consolas, monospace; font-size:12px; } .error:empty { display:none; }
+.views { display:grid; grid-template-columns:1fr 1fr; gap:12px; min-height:340px; }
+figure { margin:0; background:var(--panel); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+figcaption { padding:6px 10px; font-size:12px; border-bottom:1px solid var(--line); }
+video { width:100%; flex:1; background:#000; max-height:52vh; }
+.stage3d { flex:1; min-height:300px; position:relative; } .stage3d canvas { position:absolute; inset:0; width:100%!important; height:100%!important; }
+.stage3d .ph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); }
+.playbar { display:flex; gap:14px; align-items:center; font-size:13px; }
+.playbar .look { margin-left:auto; background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:6px; padding:4px 6px; }
+.logbox summary { cursor:pointer; color:var(--muted); }
+.log { background:#0d0c12; border-radius:8px; padding:10px; max-height:280px; overflow:auto; font:12px/1.4 Consolas, monospace; white-space:pre-wrap; margin:6px 0 0; }
+
+/* ---------- webcam recorder ---------- */
+.camopen { width:100%; }
+#cam { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:14px; padding:14px; width:min(900px, 94vw); }
+#cam::backdrop { background:#0009; }
+.camhead { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.camhead select, .camctl select, .camctl input { background:var(--bg); border:1px solid var(--line); color:var(--text); border-radius:6px; padding:4px 6px; }
+.camhead select { max-width:40%; } #cammode { margin-left:auto; }
+.camview img { width:100%; height:100%; object-fit:contain; display:block; }
+.camview { position:relative; background:#000; border-radius:10px; overflow:hidden; aspect-ratio:16/9; }
+.camview video { width:100%; height:100%; object-fit:contain; display:block; }
+#camlive, #camsys { transform:scaleX(-1); } /* mirror only on screen, the recording stays as the camera sees */
+.camcount { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:140px; font-weight:800; color:#fff; text-shadow:0 4px 30px #000; }
+.camrec { position:absolute; top:10px; left:12px; background:#000a; color:var(--bad); padding:3px 10px; border-radius:8px; font-weight:700; }
+.camctl { display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+.camctl .btn:first-of-type { margin-left:auto; }
+#camname { width:240px; }
+#cam [hidden] { display:none !important; } /* .camcount is display:flex, which would beat the hidden attribute */

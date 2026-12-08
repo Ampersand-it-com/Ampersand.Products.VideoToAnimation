@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Видео → анимация</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/app.css">
+<script type="importmap">{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }</script>
+</head>
+<body>
+<header>
+  <h1>Видео → анимация <small>GVHMR · локально</small></h1>
+  <span id="gpu" class="muted"></span>
+</header>
+
+<main>
+  <aside>
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept="video/*" multiple hidden>
+      <b>Перетащи видео сюда</b>
+      <span>или нажми, чтобы выбрать · mp4, mov, webm</span>
+    </label>
+    <button id="camopen" class="btn camopen">● Записать с вебкамеры</button>
+    <label class="opt"><input id="moving" type="checkbox"> Камера двигалась (снимал с рук)</label>
+    <label class="opt"><input id="hands" type="checkbox"> Пальцы (ещё ~1 мин на 10 с видео; руки должны быть видны)</label>
+    <div class="rigrow">
+      <label for="rig">Скелет</label>
+      <select id="rig"></select>
+      <label class="btn tiny" title="Загрузить FBX со скелетом своего персонажа">+ свой FBX<input id="rigfile" type="file" accept=".fbx" hidden></label>
+    </div>
+    <p class="hint muted" id="righint"></p>
+    <div id="uploads"></div>
+
+    <div class="listhead">
+      <h2>История</h2>
+      <input id="search" placeholder="поиск…">
+    </div>
+    <ul id="jobs"></ul>
+  </aside>
+
+  <section id="detail" class="empty">
+    <p class="muted">Выбери ролик слева или загрузи новый.</p>
+  </section>
+</main>
+
+<dialog id="cam">
+  <div class="camhead">
+    <h2>Запись с вебкамеры</h2>
+    <select id="cammode" title="Как брать камеру"><option value="browser">через браузер</option><option value="system">через Windows</option></select>
+    <select id="camdev" title="Камера"></select>
+    <button id="camclose" class="btn tiny">закрыть</button>
+  </div>
+  <div class="camview">
+    <video id="camlive" autoplay muted playsinline></video>
+    <img id="camsys" alt="" hidden>
+    <video id="camtake" controls playsinline hidden></video>
+    <div id="camcount" class="camcount" hidden></div>
+    <div id="camrec" class="camrec" hidden>● REC <span id="camtime">0:00</span></div>
+  </div>
+  <p class="hint muted" id="camhint">Встань целиком в кадр — от головы до ступней, в 2–3 м от камеры. Камеру не двигай. Свет спереди, фон без людей.</p>
+  <div class="camctl" id="camctl-live">
+    <label class="opt">Задержка <select id="camdelay"><option value="0">нет</option><option value="3">3 с</option><option value="5" selected>5 с</option><option value="10">10 с</option></select></label>
+    <button id="camstart" class="btn">● Начать запись</button>
+    <button id="camstop" class="btn danger" hidden>■ Стоп</button>
+  </div>
+  <div class="camctl" id="camctl-take" hidden>
+    <label class="opt">Имя <input id="camname"></label>
+    <button id="camsend" class="btn">Обработать</button>
+    <button id="camagain" class="btn">Переснять</button>
+  </div>
+</dialog>
+
+<template id="detail-tpl">
+  <div class="dhead">
+    <h2 class="title"></h2>
+    <span class="badge"></span>
+    <div class="actions">
+      <a class="btn dl" download>Скачать FBX</a>
+      <a class="btn bvh" download>BVH</a>
+      <button class="btn rerun">Пересчитать</button>
+      <button class="btn danger del">Удалить</button>
+    </div>
+  </div>
+  <div class="progress"><div class="bar"></div><span class="ptext"></span></div>
+  <div class="stages"></div>
+  <div class="error"></div>
+  <div class="views">
+    <figure><figcaption>Видео</figcaption><video class="vid" controls muted playsinline></video></figure>
+    <figure><figcaption>Анимация (FBX) <span class="muted">· мышь: вращать, колесо: зум</span></figcaption><div class="stage3d"></div></figure>
+  </div>
+  <div class="playbar">
+    <button class="btn play">▶︎ Играть вместе</button>
+    <label><input type="checkbox" class="loop" checked> по кругу</label>
+    <label><input type="checkbox" class="inplace"> на месте (без перемещения)</label>
+    <select class="look" title="Что показывать в 3D">
+      <option value="male">Модель героя · мужчина</option>
+      <option value="female">Модель героя · женщина</option>
+      <option value="bones">Скелет</option>
+    </select>
+    <span class="muted frame"></span>
+  </div>
+  <details class="logbox" open>
+    <summary>Лог <button class="btn tiny copylog">скопировать</button></summary>
+    <pre class="log"></pre>
+  </details>
+</template>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
