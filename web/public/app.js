@@ -13,7 +13,7 @@ const STEP_RU = { Copy: "копирование", "YoloV8 Tracking": "поиск
 let jobs = [], selected = localStorage.getItem("sel") || null, view = null;
 
 // ---------- skeletons ----------
-const RIG_LABEL = f => f === "" ? "Стандартный гуманоид (Mixamo-имена)" : f === "SyntyFantasyHero.fbx" ? "Герой TerraRPG (Synty)" : f.replace(/\.fbx$/i, "");
+const RIG_LABEL = f => f === "" ? "Стандартный гуманоид (Mixamo-имена)" : f === "SyntyFantasyHero.fbx" ? "Герой (Synty)" : f.replace(/\.fbx$/i, "");
 const rigSel = $("#rig");
 async function loadRigs(pick) {
   const r = await fetch("/api/rigs").then(r => r.json());

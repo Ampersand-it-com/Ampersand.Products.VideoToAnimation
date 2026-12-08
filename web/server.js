@@ -35,7 +35,7 @@ const THREE = path.join(__dirname, "node_modules", "three");
 const VIDEO_EXT = new Set([".mp4", ".mov", ".avi", ".mkv", ".m4v", ".webm"]);
 const MAX_UPLOAD = 2 * 1024 * 1024 * 1024;
 const RIGS = path.join(ROOT, "rigs");               // character skeletons (FBX) the motion can be put onto
-// Preferred default character: GVHMR_DEFAULT_RIG, else the local TerraRPG Synty hero (not shipped in the repo).
+// Preferred default character: GVHMR_DEFAULT_RIG, else a local Synty hero rig (not shipped in the repo).
 // When that file is absent the default is "" = the standard humanoid skeleton.
 const PREFERRED_RIG = process.env.GVHMR_DEFAULT_RIG || "SyntyFantasyHero.fbx";
 function defaultRig() { return fs.existsSync(path.join(RIGS, PREFERRED_RIG)) ? PREFERRED_RIG : ""; }
